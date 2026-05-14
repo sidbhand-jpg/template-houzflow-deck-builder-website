@@ -1,0 +1,4 @@
+# Cloudflare Pages / Netlify compatible config
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"

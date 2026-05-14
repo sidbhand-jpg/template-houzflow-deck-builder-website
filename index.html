@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOUR BUSINESS NAME | Epoxy & Polyaspartic Flooring Contractor</title>
+    <meta name="description" content="Professional epoxy and polyaspartic flooring for garages, basements, commercial spaces and pool decks. Licensed, insured, free estimates." />
+    <meta name="author" content="YOUR BUSINESS NAME" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="YOUR BUSINESS NAME | Epoxy & Polyaspartic Flooring" />
+    <meta property="og:description" content="Garage floors, metallic epoxy, commercial coatings and pool decks. Built to last." />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts: Space Grotesk (display) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── CSS Design Tokens ── */
+      :root {
+        --color-primary: #2563EB;    /* Electric blue */
+        --color-secondary: #1C2333;  /* Industrial dark charcoal */
+        --color-accent: #64748B;     /* Steel grey */
+        --font-display: 'Space Grotesk', system-ui, sans-serif;
+        --font-body: 'Inter', system-ui, sans-serif;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: var(--font-body);
+        color: #1C2333;
+        background: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .font-display { font-family: var(--font-display); }
+
+      .container-wide {
+        width: 100%;
+        max-width: 1280px;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 5vw, 2.5rem);
+      }
+
+      .section-y {
+        padding-block: clamp(3rem, 8vw, 6rem);
+      }
+
+      .text-navy { color: var(--color-secondary); }
+      .text-primary { color: var(--color-primary); }
+      .bg-primary { background-color: var(--color-primary); }
+      .text-muted-foreground { color: #6b7280; }
+
+      @keyframes chat-bounce {
+        0%, 100% { transform: translateY(0); }
+        20% { transform: translateY(-12px); }
+        40% { transform: translateY(-6px); }
+        60% { transform: translateY(-10px); }
+        80% { transform: translateY(-4px); }
+      }
+      .chat-bounce { animation: chat-bounce 1.1s ease; }
+
+      @keyframes fade-up {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-up { animation: fade-up 0.2s ease; }
+
+      .prose p { margin-bottom: 1rem; color: #374151; }
+      .prose ul { margin-bottom: 1rem; }
+      .prose strong { color: #1C2333; font-weight: 600; }
+      .prose h2 { margin-top: 2rem; }
+      .prose h3 { margin-top: 1.25rem; }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

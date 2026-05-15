@@ -55,7 +55,7 @@ export const config = {
     subheadline: "Professional epoxy and polyaspartic coatings for garages, basements, commercial spaces and pool decks — installed right, built to last decades.",
     ctaPrimary: "Get My Free Quote",
     ctaSecondary: "See Our Floors",
-    heroImage: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80",
+    heroImage: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=75&fm=webp&auto=format",
   },
 
   // ── Services ─────────────────────────────────────────────
@@ -64,7 +64,7 @@ export const config = {
       slug: "epoxy-garage-floors",
       name: "Epoxy Garage Floors",
       desc: "Transform your garage from an eyesore into a showroom-quality space that's easy to clean and built to last.",
-      image: "https://images.unsplash.com/photo-1558618047-f4e60cef8b3e?w=800&q=80",
+      image: "https://images.unsplash.com/photo-1558618047-f4e60cef8b3e?w=800&q=75&fm=webp&auto=format",
       longDesc: "Your garage floor takes more abuse than any other surface in your home — hot tyres, oil drips, heavy equipment, and constant foot traffic. Our epoxy garage floor systems are engineered to handle all of it. We grind the concrete, fill all cracks, apply a penetrating primer, and install a high-build epoxy basecoat topped with a UV-stable polyaspartic topcoat. The result is a floor that looks incredible and won't peel, chip, or yellow.",
       benefits: [
         "Diamond-ground concrete prep for maximum adhesion",
@@ -85,7 +85,7 @@ export const config = {
       slug: "polyaspartic-coatings",
       name: "Polyaspartic Coatings",
       desc: "The fastest-curing, most durable floor coating available. One-day installs with superior UV and chemical resistance.",
-      image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80",
+      image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=75&fm=webp&auto=format",
       longDesc: "Polyaspartic aliphatic polyurea is the most advanced floor coating technology available today. It cures up to 4x faster than traditional epoxy, bonds at temperatures down to -20°F, and resists UV degradation that causes epoxy to yellow over time. We use 100% solids polyaspartic for full-thickness coatings that outperform standard epoxy in every measurable way.",
       benefits: [
         "100% solids — no solvents, no shrinkage",
@@ -105,7 +105,7 @@ export const config = {
       slug: "metallic-epoxy",
       name: "Metallic Epoxy Floors",
       desc: "Stunning 3D visual effects that turn any floor into a statement piece. Perfect for showrooms, restaurants, and luxury homes.",
-      image: "https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=800&q=80",
+      image: "https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=800&q=75&fm=webp&auto=format",
       longDesc: "Metallic epoxy creates flowing, three-dimensional visual effects that look like polished stone, molten metal, or the ocean floor. Each installation is completely unique — the metallic pigments react differently every time, making your floor a one-of-a-kind work of art. These systems are perfect for retail spaces, restaurants, car showrooms, home entertainment rooms, and anywhere you want maximum visual impact.",
       benefits: [
         "Completely unique — no two floors are identical",
@@ -125,7 +125,7 @@ export const config = {
       slug: "commercial-warehouse-floors",
       name: "Commercial & Warehouse Floors",
       desc: "Heavy-duty coatings for industrial, commercial, and warehouse environments. OSHA-compliant, fast-turnaround installs.",
-      image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=75&fm=webp&auto=format",
       longDesc: "Commercial and industrial floors need coatings that can handle forklift traffic, chemical spills, heavy loads, and constant abuse — while meeting safety and compliance requirements. We install industrial-grade epoxy and polyurea systems used in food processing facilities, automotive shops, warehouses, and manufacturing plants. All work scheduled to minimise downtime.",
       benefits: [
         "Chemical-resistant formulations for industrial use",
@@ -145,7 +145,7 @@ export const config = {
       slug: "pool-deck-coatings",
       name: "Pool Deck Coatings",
       desc: "Slip-resistant, UV-stable deck coatings that look great and stay cool underfoot — even in direct sun.",
-      image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=800&q=80",
+      image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=800&q=75&fm=webp&auto=format",
       longDesc: "Pool decks demand coatings that can handle UV exposure, chlorine splash, constant wet-dry cycles, and bare feet. Standard epoxy fails outdoors — it yellows and peels within a year. We use UV-stable polyaspartic and acrylic systems specifically formulated for exterior concrete. The result is a slip-resistant, cool-to-the-touch surface that looks fresh season after season.",
       benefits: [
         "UV-stable polyaspartic — won't fade or yellow",
@@ -165,7 +165,7 @@ export const config = {
       slug: "basement-floor-coatings",
       name: "Basement Floor Coatings",
       desc: "Turn your unfinished basement into a clean, bright, usable space with a professional floor coating system.",
-      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=75&fm=webp&auto=format",
       longDesc: "Basement floors present unique challenges — moisture vapour transmission, low temperatures, and often heavily contaminated or pitted concrete. We use moisture-mitigating primer systems designed specifically for below-grade applications. The finished floor is seamless, easy to clean, and transforms dark unfinished basements into bright, functional spaces.",
       benefits: [
         "Moisture-mitigating primer for below-grade slabs",

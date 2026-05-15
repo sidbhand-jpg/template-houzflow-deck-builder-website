@@ -4,3 +4,50 @@ compatibility_date = "2024-01-01"
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
+
+# ── Cache headers ──────────────────────────────────────────────────────────────
+#
+# Hashed assets (JS/CSS chunks from Vite): cache for 1 year, immutable.
+# Vite fingerprints every file name with a content hash so there's zero risk
+# of a browser serving stale code after a deploy.
+#
+# index.html: never cache — it's the SPA entry point and must always be fresh
+# so the browser picks up new chunk filenames after every deploy.
+#
+# Images in /assets/: same hash-based immutable caching as JS/CSS.
+
+[[rules]]
+type = "Text"
+
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*.js"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*.css"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/index.html"
+[headers.values]
+Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+for = "/"
+[headers.values]
+Cache-Control = "no-cache, no-store, must-revalidate"
+
+# Security headers — free wins while we're here
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"

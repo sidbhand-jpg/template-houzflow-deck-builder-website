@@ -12,12 +12,30 @@
     <meta property="og:description" content="Garage floors, metallic epoxy, commercial coatings and pool decks. Built to last." />
     <meta property="og:type" content="website" />
 
-    <!-- Fonts: Space Grotesk (display) + Inter (body) -->
+    <!-- Preconnect to font origins — must come before the stylesheet link -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!--
+      display=optional: browser uses fallback font if the webfont isn't cached yet.
+      Eliminates render-blocking and layout shift on first visit.
+      On return visits the font is cached and loads instantly.
+    -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=optional"
       rel="stylesheet"
+    />
+
+    <!--
+      Preload the hero image so the browser fetches it in parallel with CSS/JS,
+      not after the React bundle parses and renders. Replace the URL here whenever
+      config.hero.heroImage changes — they must stay in sync.
+    -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=75&fm=webp"
+      fetchpriority="high"
     />
 
     <style>

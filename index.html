@@ -142,7 +142,22 @@
 <section class="section-y bg-white">
   <div class="container-wide">
     <div id="recent-work-header"></div>
-    <div class="portfolio-grid" id="recent-work-grid"></div>
+    <div class="portfolio-gallery" id="recent-work-gallery">
+      <div class="portfolio-gallery-viewport">
+        <div class="portfolio-grid" id="recent-work-grid"></div>
+      </div>
+      <div class="portfolio-gallery-controls">
+        <div class="portfolio-gallery-dots" id="recent-work-dots" aria-label="Home project gallery pagination"></div>
+        <div class="portfolio-gallery-nav">
+          <button type="button" class="portfolio-gallery-arrow" id="recent-work-prev" aria-label="Previous project slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="portfolio-gallery-arrow" id="recent-work-next" aria-label="Next project slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
     <div class="recent-work-cta-row">
       <a href="/our-work.html" class="btn-outline btn-lg">View Full Portfolio →</a>
     </div>
@@ -268,19 +283,23 @@ document.addEventListener('DOMContentLoaded', () => {
     title: "Work We're Proud Of",
     subtitle: 'A few of our most recent installs. See the full portfolio for more.'
   });
-  const featuredProjects = (typeof PROJECTS !== 'undefined' ? PROJECTS.filter(p => p.featured) : []).slice(0, 9);
-  document.getElementById('recent-work-grid').innerHTML = featuredProjects.map((p, i) => `
-    <div class="portfolio-item">
-      <a href="/our-work.html" class="portfolio-img-btn" aria-label="View ${p.title} in our full portfolio">
-        <img src="${p.img}" alt="${p.alt}" width="${p.width}" height="${p.height}" class="portfolio-img" loading="${i < 4 ? 'eager' : 'lazy'}" />
-        <span class="portfolio-overlay">
-          <span class="portfolio-overlay-inner">
-            <span class="portfolio-cat-badge">${p.category}</span>
-            <span class="portfolio-project-title">${p.title}</span>
-          </span>
-        </span>
-      </a>
-    </div>`).join('');
+  const featuredProjects = (typeof PROJECTS !== 'undefined' ? PROJECTS.slice(0, 8) : []);
+  const recentWorkCta = document.querySelector('.recent-work-cta-row a');
+  if (recentWorkCta) {
+    recentWorkCta.textContent = 'View All Projects';
+    recentWorkCta.classList.remove('btn-outline');
+    recentWorkCta.classList.add('btn-primary', 'recent-work-cta-btn');
+  }
+  initProjectGallery({
+    galleryId: 'recent-work-gallery',
+    trackId: 'recent-work-grid',
+    dotsId: 'recent-work-dots',
+    prevId: 'recent-work-prev',
+    nextId: 'recent-work-next',
+    projects: featuredProjects,
+    linkHref: '/our-work.html',
+    linkLabel: 'View project in our full portfolio',
+  });
 
   // JSON-LD: ItemList of ImageObject for the featured home-page set
   if (featuredProjects.length) {
@@ -304,6 +323,182 @@ document.addEventListener('DOMContentLoaded', () => {
     ldScript.type = 'application/ld+json';
     ldScript.textContent = JSON.stringify(recentWorkJsonLd);
     document.head.appendChild(ldScript);
+  }
+
+  function initProjectGallery({
+    galleryId,
+    trackId,
+    dotsId,
+    prevId,
+    nextId,
+    projects,
+    linkHref,
+    linkLabel,
+  }) {
+    const gallery = document.getElementById(galleryId);
+    const track = document.getElementById(trackId);
+    const dots = document.getElementById(dotsId);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+
+    if (!gallery || !track || !dots || !prevBtn || !nextBtn) return;
+    if (!projects.length) {
+      track.innerHTML = '<div class="portfolio-gallery-empty">Projects will appear here soon.</div>';
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
+    }
+
+    const autoplayDelay = 5000;
+    let slides = [];
+    let currentIndex = 0;
+    let autoplayId = null;
+    let resizeTimer = null;
+    let startX = 0;
+    let deltaX = 0;
+    let isPointerDown = false;
+    let suppressClick = false;
+
+    const getItemsPerSlide = () => {
+      if (window.innerWidth >= 1024) return 4;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    };
+
+    const buildCard = (project, index, eagerCount) => `
+      <div class="portfolio-item">
+        <a href="${linkHref}" class="portfolio-img-btn portfolio-card" aria-label="${linkLabel}: ${project.title}" draggable="false">
+          <img
+            src="${project.img}"
+            alt="${project.alt}"
+            width="${project.width}"
+            height="${project.height}"
+            class="portfolio-img"
+            loading="${index < eagerCount ? 'eager' : 'lazy'}"
+            sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 90vw"
+            draggable="false"
+          />
+          <span class="portfolio-overlay">
+            <span class="portfolio-overlay-inner">
+              <span class="portfolio-cat-badge">${project.category}</span>
+              <span class="portfolio-project-title">${project.title}</span>
+            </span>
+          </span>
+        </a>
+      </div>`;
+
+    const updateButtons = () => {
+      const hasMultipleSlides = slides.length > 1;
+      prevBtn.disabled = !hasMultipleSlides;
+      nextBtn.disabled = !hasMultipleSlides;
+      dots.querySelectorAll('.portfolio-gallery-dot').forEach((dot, index) => {
+        const isActive = index === currentIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-pressed', String(isActive));
+      });
+    };
+
+    const updatePosition = (animate = true) => {
+      track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translateX(calc(${-100 * currentIndex}% - ${1.25 * currentIndex}rem))`;
+      updateButtons();
+    };
+
+    const goToSlide = (index, animate = true) => {
+      if (!slides.length) return;
+      currentIndex = (index + slides.length) % slides.length;
+      updatePosition(animate);
+    };
+
+    const restartAutoplay = () => {
+      window.clearInterval(autoplayId);
+      if (slides.length <= 1) return;
+      autoplayId = window.setInterval(() => goToSlide(currentIndex + 1), autoplayDelay);
+    };
+
+    const renderSlides = () => {
+      const itemsPerSlide = getItemsPerSlide();
+      const eagerCount = itemsPerSlide;
+      slides = [];
+      for (let i = 0; i < projects.length; i += itemsPerSlide) {
+        slides.push(projects.slice(i, i + itemsPerSlide));
+      }
+      currentIndex = Math.min(currentIndex, slides.length - 1);
+      track.innerHTML = slides.map((slide, slideIndex) => `
+        <div class="portfolio-slide" data-slide-index="${slideIndex}">
+          ${slide.map((project, itemIndex) => buildCard(project, slideIndex * itemsPerSlide + itemIndex, eagerCount)).join('')}
+        </div>
+      `).join('');
+      dots.innerHTML = slides.map((_, index) => `
+        <button type="button" class="portfolio-gallery-dot${index === currentIndex ? ' is-active' : ''}" data-dot-index="${index}" aria-label="Go to project slide ${index + 1}" aria-pressed="${index === currentIndex ? 'true' : 'false'}"></button>
+      `).join('');
+      updatePosition(false);
+    };
+
+    const finishGesture = () => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      track.classList.remove('is-dragging');
+      if (Math.abs(deltaX) > 50) {
+        goToSlide(currentIndex + (deltaX < 0 ? 1 : -1));
+        suppressClick = true;
+      } else {
+        updatePosition();
+      }
+      deltaX = 0;
+      restartAutoplay();
+    };
+
+    prevBtn.addEventListener('click', () => {
+      goToSlide(currentIndex - 1);
+      restartAutoplay();
+    });
+    nextBtn.addEventListener('click', () => {
+      goToSlide(currentIndex + 1);
+      restartAutoplay();
+    });
+    dots.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-dot-index]');
+      if (!button) return;
+      goToSlide(Number(button.dataset.dotIndex));
+      restartAutoplay();
+    });
+    gallery.addEventListener('pointerdown', (event) => {
+      if (slides.length <= 1 || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      isPointerDown = true;
+      startX = event.clientX;
+      deltaX = 0;
+      suppressClick = false;
+      track.classList.add('is-dragging');
+      window.clearInterval(autoplayId);
+    });
+    gallery.addEventListener('pointermove', (event) => {
+      if (!isPointerDown) return;
+      deltaX = event.clientX - startX;
+    });
+    gallery.addEventListener('pointerup', finishGesture);
+    gallery.addEventListener('pointercancel', finishGesture);
+    gallery.addEventListener('pointerleave', finishGesture);
+    gallery.addEventListener('dragstart', (event) => event.preventDefault());
+    gallery.addEventListener('click', (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      suppressClick = false;
+    }, true);
+    gallery.addEventListener('mouseenter', () => window.clearInterval(autoplayId));
+    gallery.addEventListener('mouseleave', restartAutoplay);
+    gallery.addEventListener('focusin', () => window.clearInterval(autoplayId));
+    gallery.addEventListener('focusout', restartAutoplay);
+    window.addEventListener('resize', () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        renderSlides();
+        restartAutoplay();
+      }, 120);
+    });
+
+    renderSlides();
+    restartAutoplay();
   }
 
   // Reviews
@@ -499,6 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* Recent Work (home page gallery teaser) */
 .recent-work-cta-row { display: flex; justify-content: center; margin-top: 2.5rem; }
+.recent-work-cta-btn { border: none; }
 
 /* Reviews */
 .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }

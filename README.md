@@ -8,7 +8,8 @@ A fully config-driven, multi-page website for epoxy and polyaspartic flooring co
 
 ```
 /
-├── CONFIG.js               ← ✅ THE ONLY FILE YOU EDIT PER CLIENT
+├── CONFIG.js               ← ✅ THE ONLY EVERGREEN FILE YOU EDIT PER CLIENT
+├── PROJECTS.js             ← ✅ Project photos — updates monthly, written by the asset pipeline
 ├── components.js           ← Shared header, footer, chat widget, lead forms, Meta CAPI attribution
 ├── styles.css              ← All shared styles
 ├── index.html              ← Homepage
@@ -261,17 +262,21 @@ Note: `"source"` is `"lead-form"` or `"chat"`. `email` is only present on the co
 
 ---
 
-## Two-File Architecture
+## Per-Client Files
 
 The core scalability rule is:
 
 > **`index.html` and the template pages are never edited between clients.**
-> **Only `CONFIG.js` changes.**
+> **`CONFIG.js` changes per client (business info, services, testimonials, colors, etc).**
+> **`PROJECTS.js` changes too — but far more often, since it's just project photos.**
+> It's a separate file on purpose: a syntax error introduced while
+> writing project-photo data (by hand, or by the asset pipeline's
+> automated publish step) can never break the rest of the site.
 
 This means:
 - Deploying a new client takes minutes, not hours
 - Bug fixes and improvements to `components.js` or `styles.css` apply to all clients by updating those shared files
-- The generator script is idempotent — run it any time to regenerate pages from the current CONFIG
+- The generator script is idempotent — run it any time to regenerate pages from the current CONFIG (and PROJECTS, for `our-work.html`'s og:image)
 
 ---
 

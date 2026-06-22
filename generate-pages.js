@@ -14,10 +14,27 @@ const vm   = require('vm');
 // ── Load CONFIG ──────────────────────────────────────────────
 const configSrc = fs.readFileSync(path.join(__dirname, 'CONFIG.js'), 'utf8');
 const globalObj = { CONFIG: undefined };
-const configScript = new vm.Script(configSrc.replace(/const CONFIG/, 'globalThis.CONFIG'));
+// ^-anchored + multiline: only matches a `const CONFIG` that starts a
+// line, so a literal mention inside a comment can never be matched
+// instead of the real top-level declaration.
+const configScript = new vm.Script(configSrc.replace(/^const CONFIG/m, 'globalThis.CONFIG'));
 const vmCtx = vm.createContext(globalObj);
 configScript.runInContext(vmCtx);
 const CONFIG = globalObj.CONFIG;
+
+// ── Load PROJECTS (optional — gallery photos, written by the asset
+//    pipeline's publish step; falls back to an empty array if missing
+//    so a fresh/un-photographed client site still builds) ──────────
+let PROJECTS = [];
+const projectsPath = path.join(__dirname, 'PROJECTS.js');
+if (fs.existsSync(projectsPath)) {
+  const projectsSrc = fs.readFileSync(projectsPath, 'utf8');
+  const projGlobalObj = { PROJECTS: undefined };
+  const projScript = new vm.Script(projectsSrc.replace(/^const PROJECTS/m, 'globalThis.PROJECTS'));
+  const projCtx = vm.createContext(projGlobalObj);
+  projScript.runInContext(projCtx);
+  PROJECTS = projGlobalObj.PROJECTS || [];
+}
 
 // ── Helpers ───────────────────────────────────────────────────
 function readTemplate(relPath) {
@@ -38,6 +55,25 @@ function setMeta(html, title, description) {
       /<meta name="description"[^>]*>/,
       `<meta name="description" content="${description.replace(/"/g, '&quot;')}" />`
     );
+}
+
+// ── Patch og:image / twitter:image content="" placeholders ───
+// Used for our-work.html: fills in the top featured PROJECTS image so
+// social shares of the gallery page show a real photo, not a blank card.
+function setOgImage(html, imageUrl) {
+  if (!imageUrl) return html; // no PROJECTS yet — leave placeholders empty
+  const safeUrl = imageUrl.replace(/"/g, '&quot;');
+  return html
+    .replace(/<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${safeUrl}"`)
+    .replace(/<meta name="twitter:image" content="[^"]*"/, `<meta name="twitter:image" content="${safeUrl}"`);
+}
+
+// ── Pick the lead image for og:image: first featured PROJECTS entry,
+//    falling back to the first entry overall, or null if PROJECTS is empty.
+function getLeadProjectImage(projects) {
+  if (!projects || !projects.length) return null;
+  const featured = projects.find(p => p.featured);
+  return (featured || projects[0]).img || null;
 }
 
 // ── Fix relative paths based on output directory depth ───────
@@ -119,7 +155,15 @@ pagesToRoot.forEach(([src, dest]) => {
   html = html
     .replace(/(src|href)="\.\.\/styles\.css"/g,    'href="styles.css"')
     .replace(/(src|href)="\.\.\/CONFIG\.js"/g,     'src="CONFIG.js"')
+    .replace(/(src|href)="\.\.\/PROJECTS\.js"/g,   'src="PROJECTS.js"')
     .replace(/(src|href)="\.\.\/components\.js"/g, 'src="components.js"');
+
+  // our-work.html: fill in og:image / twitter:image from the top
+  // featured PROJECTS photo, so social shares show a real image.
+  if (dest === 'our-work.html') {
+    html = setOgImage(html, getLeadProjectImage(PROJECTS));
+  }
+
   writeFile(destPath, html);
 });
 

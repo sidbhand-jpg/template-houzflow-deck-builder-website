@@ -257,16 +257,9 @@ const CONFIG = {
   ],
 
   // ── Portfolio Projects ────────────────────────────────────
-  portfolioProjects: [
-    { title: "3-Car Garage — Full Broadcast System", category: "Garage Floor", img: "https://images.unsplash.com/photo-1558618047-f4e60cef8b3e?w=800&q=80" },
-    { title: "Restaurant — Metallic Epoxy Feature Floor", category: "Metallic Epoxy", img: "https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=800&q=80" },
-    { title: "40,000 sqft Warehouse — Industrial Polyurea", category: "Commercial", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" },
-    { title: "Pool Deck — Cool-Deck Polyaspartic", category: "Pool Deck", img: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=800&q=80" },
-    { title: "Basement — Moisture-Mitigating System", category: "Basement", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" },
-    { title: "Auto Dealership — Showroom Polyaspartic", category: "Commercial", img: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" },
-    { title: "Home Gym — Anti-Slip Epoxy", category: "Garage Floor", img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" },
-    { title: "Food Processing Facility — Coved Base System", category: "Commercial", img: "https://images.unsplash.com/photo-1565793979666-63b15ea9aaca?w=800&q=80" },
-  ],
+  // Project photos moved to PROJECTS.js (sibling file) — see that file
+  // for why: frequent updates + isolating a malformed write from the
+  // rest of the site config.
 
   // ── Social Media ─────────────────────────────────────────
   // Leave any URL blank ("") to hide that icon in the footer.

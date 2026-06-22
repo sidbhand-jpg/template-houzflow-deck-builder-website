@@ -23,12 +23,13 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Epoxy & Polyaspartic Flooring in City Two, ST | YOUR BUSINESS NAME</title>
   <meta name="description" content="YOUR BUSINESS NAME installs epoxy garage floors, polyaspartic coatings, and commercial flooring in City Two, ST. Free quotes. Written warranty." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=optional" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
 
@@ -77,7 +78,7 @@
 </section>
 
 <!-- ── CTA ────────────────────────────────────────────────────── -->
-<div id="city-cta"></div><script src="components.js"></script>
+<div id="city-cta"></div><script src="../components.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   // Read slug from URL: /your-city.html -> your-city
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Service pills
   document.getElementById('city-service-pills').innerHTML = CONFIG.services.map(s => `
-    <a href="services/${s.slug}.html" class="city-service-pill">${s.name}</a>`).join('');
+    <a href="../services/${s.slug}.html" class="city-service-pill">${s.name}</a>`).join('');
 
   // Lead form
   buildLeadForm('city-lead-form', { variant: 'card', showCity: true, showMessage: false });

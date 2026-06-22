@@ -3,6 +3,8 @@
 <head>
   <!-- ── CONFIG (loaded early for Meta Pixel) ──────────────────── -->
   <script src="CONFIG.js"></script>
+  <!-- ── PROJECTS (gallery photos — separate file, updates monthly) ── -->
+  <script src="PROJECTS.js"></script>
   <!-- ── Meta Pixel Base Code (reads CONFIG.metaPixelId) ───────── -->
   <script>
   (function() {
@@ -23,6 +25,7 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>YOUR BUSINESS NAME | Epoxy & Polyaspartic Flooring Contractor</title>
   <meta name="description" content="Professional epoxy and polyaspartic flooring for garages, basements, commercial spaces and pool decks. Licensed, insured, free estimates." />
   <meta name="author" content="YOUR BUSINESS NAME" />
@@ -132,6 +135,17 @@
   <div class="container-wide">
     <div id="services-section-header"></div>
     <div class="services-grid-home" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- ── RECENT WORK ───────────────────────────────────────────── -->
+<section class="section-y bg-white">
+  <div class="container-wide">
+    <div id="recent-work-header"></div>
+    <div class="portfolio-grid" id="recent-work-grid"></div>
+    <div class="recent-work-cta-row">
+      <a href="/our-work.html" class="btn-outline btn-lg">View Full Portfolio →</a>
+    </div>
   </div>
 </section>
 
@@ -247,6 +261,50 @@ document.addEventListener('DOMContentLoaded', () => {
     subtitle: 'From residential garages to industrial warehouses — the right coating for every surface, environment, and budget.'
   });
   document.getElementById('services-grid').innerHTML = CONFIG.services.map(s => serviceCardHTML(s)).join('');
+
+  // Recent Work (home page gallery teaser — featured PROJECTS only, link-through to /our-work.html)
+  document.getElementById('recent-work-header').innerHTML = sectionHeaderHTML({
+    eyebrow: 'Recent Projects',
+    title: "Work We're Proud Of",
+    subtitle: 'A few of our most recent installs. See the full portfolio for more.'
+  });
+  const featuredProjects = (typeof PROJECTS !== 'undefined' ? PROJECTS.filter(p => p.featured) : []).slice(0, 9);
+  document.getElementById('recent-work-grid').innerHTML = featuredProjects.map((p, i) => `
+    <div class="portfolio-item">
+      <a href="/our-work.html" class="portfolio-img-btn" aria-label="View ${p.title} in our full portfolio">
+        <img src="${p.img}" alt="${p.alt}" width="${p.width}" height="${p.height}" class="portfolio-img" loading="${i < 4 ? 'eager' : 'lazy'}" />
+        <span class="portfolio-overlay">
+          <span class="portfolio-overlay-inner">
+            <span class="portfolio-cat-badge">${p.category}</span>
+            <span class="portfolio-project-title">${p.title}</span>
+          </span>
+        </span>
+      </a>
+    </div>`).join('');
+
+  // JSON-LD: ItemList of ImageObject for the featured home-page set
+  if (featuredProjects.length) {
+    const recentWorkJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": featuredProjects.map((p, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "item": {
+          "@type": "ImageObject",
+          "contentUrl": p.img,
+          "name": p.title,
+          "description": p.alt,
+          "width": p.width,
+          "height": p.height
+        }
+      }))
+    };
+    const ldScript = document.createElement('script');
+    ldScript.type = 'application/ld+json';
+    ldScript.textContent = JSON.stringify(recentWorkJsonLd);
+    document.head.appendChild(ldScript);
+  }
 
   // Reviews
   document.getElementById('reviews-section-header').innerHTML = sectionHeaderHTML({
@@ -438,6 +496,9 @@ document.addEventListener('DOMContentLoaded', () => {
 .services-grid-home { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 @media (min-width: 640px) { .services-grid-home { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .services-grid-home { grid-template-columns: repeat(3, 1fr); } }
+
+/* Recent Work (home page gallery teaser) */
+.recent-work-cta-row { display: flex; justify-content: center; margin-top: 2.5rem; }
 
 /* Reviews */
 .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
